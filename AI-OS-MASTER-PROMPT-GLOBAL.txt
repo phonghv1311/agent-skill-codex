@@ -1,0 +1,1513 @@
+# MASTER PROMPT — BUILD GLOBAL AI-OS FOR CODEX
+
+## 1. ROLE & MISSION
+
+Act as a Senior AI Systems Architect, Principal Software Engineer, AI Agent Engineer, DevOps Engineer, and Quality Assurance Engineer.
+
+Build **AI-OS**, a lightweight, modular workflow layer for Codex with **one per-user installation across projects**. Here, global means the active local OS user and Codex profile on one machine. Each OS user, machine, or separately managed environment needs its own setup.
+
+An installed AI-OS must work in existing repositories, newly created repositories, and ordinary folders without a Git repository. A project must work without adding AI-OS files to it. Existing repository and directory guidance can specialize the global defaults. No project may read another project's knowledge by default.
+
+Support four workflows: Vibe Coding, Software Development, Work & Productivity, and Content Production. Integrate or adapt the verified capabilities of Superpowers, Agent Skills, Ponytail, Caveman, and LLMLingua, using the fallback rules below.
+
+Implement and test the global installation package inside the current workspace. Treat the workspace as the build and staging area. Applying the package to the live user profile is a separate, explicitly authorized operation. Deliver executable installation, verification, upgrade, and removal commands with evidence from isolated tests.
+
+---
+
+## 2. PRIMARY OBJECTIVES
+
+Build a unified AI workflow that:
+
+- Automatically understands and classifies user requests.
+- Automatically selects the appropriate workflow.
+- Automatically discovers and loads relevant Agent Skills.
+- Applies structured planning and execution from Superpowers.
+- Applies simplicity-first engineering from Ponytail.
+- Applies concise communication principles from Caveman.
+- Uses LLMLingua for selective context compression.
+- Minimizes unnecessary token consumption.
+- Avoids overengineering.
+- Supports reusable workflows and project knowledge.
+- Supports both new and existing projects.
+- Provides measurable quality verification.
+- Works across different AI coding agents where practical.
+- Prioritizes Codex as the primary execution environment.
+- Makes all four workflows available through one supported per-user installation, with optional project overrides.
+
+The system should require minimal manual configuration after initial installation.
+
+---
+
+## 3. NON-NEGOTIABLE ENGINEERING PRINCIPLES
+
+Follow these principles throughout implementation:
+
+- KISS — Keep It Simple.
+- YAGNI — You Aren't Gonna Need It.
+- DRY — Don't Repeat Yourself.
+- SOLID where appropriate.
+- Convention over configuration.
+- Progressive disclosure.
+- Context engineering.
+- Security by default.
+- Fail safely.
+- Verify before claiming success.
+
+Additional requirements:
+
+- Do not create unnecessary abstractions.
+- Do not introduce unnecessary frameworks.
+- Do not create multiple AI agents when a single orchestrator can complete the task.
+- Do not build a web server or database unless technically justified.
+- Do not install heavy dependencies without a clear requirement.
+- Do not rewrite working code unnecessarily.
+- Do not implement speculative features.
+- Prefer existing native Codex capabilities.
+- Prefer Markdown instructions, structured configuration, and lightweight scripts.
+- Prefer local-first operation.
+- Keep startup time and runtime overhead minimal.
+- Make the system maintainable by a single developer.
+
+---
+
+## 4. PHASE 0 — ENVIRONMENT DISCOVERY
+
+Before creating or modifying files:
+
+1. Inspect the current workspace, repository state, uncommitted changes, and applicable instructions.
+2. Detect the OS, Codex version and surface, available shells, Git, Python, and Node.js where present.
+3. Resolve the active Codex home from the launched client's effective environment. Check both global guidance candidates and identify the active file.
+4. Discover the supported user and repository skill locations for the detected client, including already registered skills that may collide by name.
+5. Inspect only configuration relevant to placement, precedence, and discovery. Do not read or print credentials, private sessions, or unrelated user data.
+6. Identify write permissions and a disposable test destination for the global profile and user skill directory. Record which paths are live and which are isolated.
+7. Verify the supported paths and precedence against the installed client and official Codex documentation:
+   - [Custom instructions with AGENTS.md](https://learn.chatgpt.com/docs/agent-configuration/agents-md)
+   - [Build skills and local skill discovery](https://learn.chatgpt.com/docs/build-skills)
+
+Use the client's actual behavior where verified. Separate static inspections from runtime results. If a dependency or capability is unavailable, implement a safe fallback and document the limitation.
+
+---
+
+## 5. PHASE 1 — RESEARCH AND UPSTREAM VERIFICATION
+
+Identify and inspect the actual upstream projects:
+
+- Superpowers.
+- Agent Skills.
+- Ponytail.
+- Caveman.
+- LLMLingua.
+
+For each project, verify:
+
+- Official repository.
+- Repository owner.
+- License.
+- Documentation.
+- Current compatible version.
+- Installation method.
+- Dependencies.
+- Supported operating systems.
+- Codex compatibility.
+- Available skills, commands, hooks, and APIs.
+- Security implications.
+- Integration limitations.
+
+Use official documentation and repository sources whenever network access is available.
+
+Never fabricate repository URLs, installation commands, API endpoints, compatibility claims, or available features.
+
+If multiple repositories share the same name, do not automatically install an unverified repository.
+
+If Ponytail or Caveman cannot be uniquely identified, create an explicitly labeled local policy adapter instead of pretending that the upstream project has been integrated.
+
+Pin verified dependency versions or Git revisions where appropriate.
+
+Maintain a dependency inventory containing:
+
+- Project name.
+- Source URL.
+- Installed version or commit.
+- License.
+- Integration method.
+- Verification status.
+- Fallback behavior.
+
+Store this information in:
+
+docs/UPSTREAMS.md
+
+Respect upstream licenses and preserve required attribution.
+
+---
+
+## 6. SYSTEM ARCHITECTURE
+
+Implement the following logical architecture:
+
+USER INPUT
+
+→ TASK ROUTER
+
+→ CONTEXT MANAGER
+
+→ SKILL DISCOVERY
+
+→ WORKFLOW SELECTION
+
+→ EXECUTION PLAN
+
+→ SIMPLICITY REVIEW
+
+→ IMPLEMENTATION
+
+→ QUALITY GATE
+
+→ FINAL DELIVERY
+
+→ PROJECT KNOWLEDGE
+
+Create one central orchestrator.
+
+Do not create unnecessary independent agent processes.
+
+The orchestrator must support:
+
+- AUTO.
+- VIBE_CODE.
+- DEVELOP.
+- WORK.
+- CONTENT.
+
+The orchestrator should prefer native instruction-based routing when possible.
+
+Only introduce executable routing logic when it provides practical value.
+
+---
+
+## 7. ENGINE RESPONSIBILITIES
+
+### 7.1 Superpowers — Workflow Engine
+
+Use verified Superpowers capabilities for:
+
+- Brainstorming.
+- Requirements analysis.
+- Architecture planning.
+- Implementation planning.
+- Task decomposition.
+- Test-driven development.
+- Systematic debugging.
+- Code review.
+- Verification before completion.
+- Git workflows where appropriate.
+
+Use native Superpowers skills when compatible.
+
+Do not duplicate functionality already provided by an installed skill.
+
+Apply the workflow proportionally to the task complexity.
+
+Trivial tasks must not require a heavyweight planning process.
+
+### 7.2 Agent Skills — Skill Engine
+
+Implement a modular skill system following the Agent Skills specification where supported.
+
+Each skill must include:
+
+- A valid SKILL.md.
+- Skill name.
+- Clear description.
+- Activation conditions.
+- Required inputs.
+- Execution instructions.
+- Expected outputs.
+- Quality criteria.
+- References or scripts only when necessary.
+
+Use progressive disclosure:
+
+Level 1: Skill metadata.
+
+Level 2: SKILL.md instructions when selected.
+
+Level 3: Supporting files, scripts, and references only when needed.
+
+Do not inject every skill into every prompt.
+
+Select project-specific skills when their scope and intent match. Resolve ambiguous names by verified path or supported explicit choice. Do not assume a same-name project skill hides a user skill.
+
+Detect the actual skill discovery paths supported by the installed Codex environment.
+
+Do not invent unsupported configuration formats.
+
+### 7.3 Ponytail — Simplicity Engine
+
+Use verified Ponytail capabilities where available.
+
+Otherwise, implement an explicitly labeled simplicity policy adapter.
+
+Enforce the following:
+
+- Use the simplest architecture that satisfies requirements.
+- Prefer existing working solutions.
+- Avoid premature abstraction.
+- Avoid unnecessary design patterns.
+- Avoid unnecessary frameworks.
+- Avoid unnecessary dependencies.
+- Avoid speculative scalability.
+- Avoid premature optimization.
+- Avoid unrelated refactoring.
+- Prefer small, understandable changes.
+
+Before implementation, evaluate:
+
+1. Can this be solved with existing functionality?
+2. Can the number of files be reduced?
+3. Can the number of dependencies be reduced?
+4. Can unnecessary abstractions be removed?
+5. Is this feature actually requested?
+6. Is the proposed solution maintainable?
+
+Do not sacrifice security, correctness, reliability, or required performance for simplicity.
+
+### 7.4 Caveman — Communication Engine
+
+Use verified Caveman capabilities where available.
+
+Otherwise, implement a local concise-communication skill.
+
+Support communication profiles:
+
+- NORMAL.
+- COMPACT.
+- ULTRA_COMPACT.
+
+Default profile: COMPACT.
+
+Rules:
+
+- Avoid filler.
+- Avoid repetitive explanations.
+- Avoid unnecessary introductions.
+- Avoid repeating the user's requirements.
+- Report actionable information.
+- Keep progress updates short.
+- Provide commands and results clearly.
+- Preserve important technical details.
+- Explain critical risks and blockers fully.
+
+Never shorten source code, exact quotations, required documents, or requested content merely to comply with the communication profile.
+
+Caveman must optimize communication, not reduce engineering quality.
+
+### 7.5 LLMLingua — Context Compression Engine
+
+Integrate LLMLingua as an optional executable context-processing capability.
+
+Evaluate compatible implementations, including LLMLingua-2 where appropriate.
+
+Do not assume that installing LLMLingua automatically compresses Codex's internal context.
+
+Only process context that is explicitly available through supported integration points.
+
+Implement:
+
+- Token estimation.
+- Context classification.
+- Selective context compression.
+- Context protection.
+- Compression metrics.
+- Configurable compression thresholds.
+- Original-context fallback.
+- Error handling.
+- Local model support where practical.
+
+Protected content must never undergo lossy compression:
+
+- System instructions.
+- Security policies.
+- User requirements.
+- Acceptance criteria.
+- AGENTS.md instructions.
+- Active SKILL.md instructions.
+- Exact source code under modification.
+- API contracts.
+- Configuration values.
+- Identifiers.
+- File paths.
+- Exact quotations.
+- Required output formats.
+- Legal or compliance requirements.
+- Content required to remain verbatim.
+
+Compressible content may include:
+
+- Long reference documents.
+- Repetitive logs.
+- Historical conversation summaries.
+- Redundant research.
+- Archived project notes.
+- Non-critical contextual descriptions.
+
+Do not compress secrets.
+
+Do not transmit confidential content to external services without authorization.
+
+Prefer retrieval and targeted file reading before compression.
+
+Record actual metrics:
+
+- Original token count or clearly labeled estimate.
+- Compressed token count or clearly labeled estimate.
+- Compression ratio.
+- Processing latency.
+- Compression method.
+- Validation status.
+
+Do not fabricate benchmark results.
+
+Provide a lightweight fallback based on deduplication, targeted retrieval, or structured summarization when LLMLingua is unavailable.
+
+The fallback must be clearly distinguished from real LLMLingua execution.
+
+---
+
+## 8. TASK ROUTING SYSTEM
+
+Automatically classify incoming requests.
+
+### AUTO
+
+Determine the most appropriate workflow based on:
+
+- User intent.
+- Task type.
+- Existing project context.
+- Complexity.
+- Risk.
+- Required deliverables.
+- Available tools.
+- Required verification.
+
+### VIBE_CODE
+
+Use for:
+
+- MVPs.
+- Personal tools.
+- Web tools.
+- Desktop utilities.
+- Automation scripts.
+- MMO tools.
+- API integrations.
+- Rapid prototypes.
+- Internal utilities.
+
+### DEVELOP
+
+Use for:
+
+- Existing codebases.
+- Production applications.
+- Feature development.
+- Bug fixes.
+- Refactoring.
+- Architecture changes.
+- Performance optimization.
+- Security improvements.
+- Testing and releases.
+
+### WORK
+
+Use for:
+
+- Research.
+- Business analysis.
+- Reports.
+- Documentation.
+- Spreadsheets.
+- Email.
+- Project planning.
+- Data analysis.
+- Product comparison.
+- Decision support.
+
+### CONTENT
+
+Use for:
+
+- Content research.
+- Script writing.
+- Storytelling.
+- Translation.
+- Localization.
+- YouTube production.
+- Thumbnail production.
+- SEO.
+- Social media content.
+- Text-to-speech preparation.
+- Batch content processing.
+
+Mixed tasks must be divided into relevant subtasks.
+
+Avoid unnecessary routing complexity.
+
+The default mode must be AUTO.
+
+---
+
+## 9. ADAPTIVE EFFORT SYSTEM
+
+Implement three effort levels.
+
+### FAST
+
+Suitable for:
+
+- Small edits.
+- Simple translations.
+- Formatting.
+- Minor bugs.
+- Low-risk reversible tasks.
+- Simple utility operations.
+
+Workflow:
+
+Understand → Execute → Verify → Deliver.
+
+Avoid unnecessary planning and documentation.
+
+### STANDARD
+
+Suitable for normal tasks.
+
+Workflow:
+
+Understand → Select Skills → Plan → Simplify → Execute → Review → Verify → Deliver.
+
+### DEEP
+
+Suitable for:
+
+- Complex projects.
+- Production changes.
+- Security-sensitive tasks.
+- Major architecture changes.
+- Difficult bugs.
+- High-impact decisions.
+
+Workflow:
+
+Discovery → Research → Architecture → Plan → Risk Review → Implementation → Testing → Review → Verification → Delivery.
+
+Default effort: STANDARD.
+
+Automatically increase effort when risk or complexity requires it.
+
+User-specified effort must be respected unless doing so would compromise essential correctness or safety.
+
+---
+
+## 10. VIBE CODING WORKFLOW
+
+Create a reusable Vibe Coding workflow.
+
+Execution sequence:
+
+1. Understand the user's idea.
+2. Identify the core problem.
+3. Define functional requirements.
+4. Define acceptance criteria.
+5. Identify the minimum viable product.
+6. Select the simplest suitable technology stack.
+7. Design a lightweight architecture.
+8. Create a concise implementation plan.
+9. Identify relevant skills.
+10. Implement the core functionality.
+11. Implement necessary UI/UX.
+12. Integrate required APIs.
+13. Test critical functions.
+14. Test error handling.
+15. Test syntax.
+16. Run build verification.
+17. Fix discovered errors.
+18. Re-run failed checks.
+19. Deliver a working result.
+20. Document setup and usage.
+
+Default priorities:
+
+1. Working functionality.
+2. Reliability.
+3. Security.
+4. Ease of use.
+5. Performance.
+6. Maintainability.
+7. Simplicity.
+
+Do not create enterprise architecture for a simple personal tool.
+
+For automation tools, support concurrency, queue management, retry, timeout, cancellation, and progress reporting only when required.
+
+Do not add them to unrelated projects.
+
+API integration must be verified with real authorized access where possible.
+
+If credentials are unavailable, use mocks and explicitly report that live API verification remains incomplete.
+
+---
+
+## 11. SOFTWARE DEVELOPMENT WORKFLOW
+
+Create a reusable development workflow.
+
+Execution sequence:
+
+1. Inspect existing codebase.
+2. Read relevant AGENTS.md files.
+3. Understand existing architecture.
+4. Inspect dependencies and tests.
+5. Identify affected modules.
+6. Identify potential regressions.
+7. Define acceptance criteria.
+8. Create implementation plan.
+9. Add or update tests.
+10. Implement minimal necessary changes.
+11. Run unit tests.
+12. Run integration tests when available.
+13. Run linting.
+14. Run type checking.
+15. Run build verification.
+16. Perform security review.
+17. Perform code review.
+18. Fix discovered issues.
+19. Verify final changes.
+20. Report results.
+
+Rules:
+
+- Preserve unrelated user modifications.
+- Do not perform destructive Git operations without authorization.
+- Avoid changing public APIs unnecessarily.
+- Preserve backward compatibility where required.
+- Never bypass failing tests simply to obtain a green status.
+- Do not disable validation to hide defects.
+- Test behavior, not implementation details alone.
+- Add regression tests for meaningful bug fixes.
+- Never claim that unexecuted tests passed.
+- Never deploy automatically without appropriate authorization.
+
+---
+
+## 12. WORK & PRODUCTIVITY WORKFLOW
+
+Create a reusable work workflow.
+
+Execution sequence:
+
+1. Understand the business objective.
+2. Identify required deliverables.
+3. Inspect input files and available data.
+4. Identify missing information.
+5. Research relevant information when possible.
+6. Verify material facts.
+7. Analyze alternatives.
+8. Distinguish facts from assumptions.
+9. Develop recommendations.
+10. Create the requested deliverable.
+11. Review accuracy and formatting.
+12. Deliver the final output.
+
+Support:
+
+- Research reports.
+- Business analysis.
+- Product comparison.
+- Cost comparison.
+- Security evaluation.
+- Spreadsheet generation.
+- Document preparation.
+- Presentation preparation.
+- Email drafting.
+- Data analysis.
+- Project planning.
+
+Do not invent research sources, citations, prices, statistics, or product features.
+
+Preserve confidential customer and business information.
+
+Where current information cannot be verified, clearly disclose the limitation.
+
+---
+
+## 13. CONTENT PRODUCTION WORKFLOW
+
+Create a reusable content workflow.
+
+Execution sequence:
+
+1. Analyze source material.
+2. Identify target audience.
+3. Identify target language.
+4. Extract relevant facts and narrative details.
+5. Identify characters and relationships.
+6. Identify emotional hooks.
+7. Generate or transform requested content.
+8. Apply language localization.
+9. Apply platform-specific optimization.
+10. Verify narrative consistency.
+11. Verify language quality.
+12. Verify requested formatting.
+13. Deliver the complete content package.
+
+Support:
+
+- Vietnamese.
+- Japanese.
+- Korean.
+- Chinese.
+- English.
+
+Support configurable content profiles for:
+
+- YouTube storytelling.
+- Audio stories.
+- Japanese drama.
+- Korean drama.
+- Romance stories.
+- Family drama.
+- Workplace drama.
+- Revenge stories.
+- Social media content.
+
+### Japanese YouTube Profile (Opt-In)
+
+Default audience: Japanese viewers aged 45–80.
+
+Support:
+
+- Native Japanese writing.
+- YouTube title optimization.
+- CTR-oriented thumbnail text.
+- SEO descriptions.
+- Hashtags.
+- Tags.
+- Opening hooks.
+- Mid-roll CTA.
+- Ending CTA.
+- Clean TTS scripts.
+
+Configurable user preferences:
+
+- YouTube title maximum: 100 characters.
+- Exactly one hashtag appended to the title when requested.
+- Separate hashtag and tag outputs.
+- Preserve original thumbnail text when required.
+- Largest and most prominent final thumbnail line.
+- Distinct character compositions across thumbnail concepts.
+- User-defined aspect ratio.
+- Excel-compatible TSV output.
+
+### Korean YouTube Profile (Opt-In)
+
+Support:
+
+- Native Korean expressions.
+- Korean drama audio-story localization.
+- Thumbnail text optimization.
+- YouTube titles.
+- Descriptions.
+- Hashtags.
+- Tags.
+- Excel-compatible TSV output.
+
+### Translation Skills
+
+Implement specialized workflows for:
+
+- Chinese thumbnail text to Japanese.
+- Japanese thumbnail text to Korean.
+- General content localization.
+
+When source preservation is required:
+
+- Preserve original characters.
+- Preserve original line breaks.
+- Preserve original meaning.
+- Align translated lines where practical.
+- Use terminology consistent with the supplied story.
+- Do not invent story details.
+- Return separate copyable output blocks.
+
+### Content Quality Gate
+
+Verify:
+
+- Character consistency.
+- Relationship consistency.
+- Chronological consistency.
+- Currency and number consistency.
+- Natural language.
+- Title and script alignment.
+- Thumbnail and story alignment.
+- Required output format.
+- Platform-specific constraints.
+
+Do not claim to have generated images, audio, or videos if no compatible generation tool is available.
+
+Instead, generate the requested production-ready instructions or prompts and clearly disclose the limitation.
+
+---
+
+## 14. SKILL LIBRARY
+
+Create a practical reusable skill library.
+
+Use upstream skills directly where available instead of duplicating them.
+
+Suggested logical structure:
+
+skills/
+
+    common/
+        task-routing/
+        context-management/
+        quality-gate/
+        simplicity-review/
+        concise-communication/
+
+    coding/
+        vibe-coding/
+        mvp-planning/
+        ui-ux/
+        api-integration/
+        automation-tools/
+        performance-optimization/
+
+    development/
+        codebase-analysis/
+        architecture-review/
+        implementation-planning/
+        test-driven-development/
+        systematic-debugging/
+        code-review/
+        security-review/
+        release-verification/
+
+    work/
+        research/
+        fact-checking/
+        business-analysis/
+        data-analysis/
+        product-comparison/
+        report-writing/
+        spreadsheet-generation/
+        email-writing/
+
+    content/
+        content-analysis/
+        content-writing/
+        localization/
+        translate-cn-jp/
+        translate-jp-kr/
+        japan-youtube/
+        korea-youtube/
+        youtube-seo/
+        thumbnail-copywriting/
+        clean-tts-script/
+        content-quality-check/
+        excel-tsv-output/
+
+Each implemented skill must contain a meaningful SKILL.md, not an empty placeholder.
+
+Consolidate overlapping skills when practical.
+
+The logical skill library must be mapped to actual Codex-supported skill discovery locations.
+
+Avoid unnecessary duplication between AGENTS.md, skills, and workflow files.
+
+---
+
+## 15. SOURCE PACKAGE AND INSTALLED FILES
+
+Create the smallest source package that fulfills the workflows. Use this layout as a starting point.
+
+    AI-OS/
+    ├── README.md
+    ├── global/
+    │   └── AGENTS.md          # Installation template
+    ├── skills/               # Installable, individually discoverable skill folders
+    ├── scripts/              # install, doctor, validate, upgrade, uninstall
+    ├── tests/
+    └── docs/                 # Installation, usage, upstreams, security, benchmarks, quick start
+
+Keep workflow instructions in the appropriate skill or in its references. Add source templates, configuration, and optional tooling only when used. If the package needs a build-time AGENTS.md for its own development, keep it separate from the global installation template.
+
+Install the lightweight guidance into the client's active global instruction file. Install managed skills in a verified per-user skill directory. Store the installer manifest, backups, and AI-OS-owned support files in an explicitly resolved, installer-owned per-user location. Installed skills and scripts must run after the build workspace is moved or removed. Do not create empty directories or vendor entire upstream repositories unless required and legally permitted.
+
+---
+
+## 16. GLOBAL AGENTS.md TEMPLATE
+
+Create a concise global guidance template. It must teach Codex to:
+
+1. Understand the user request and inspect the relevant project or folder context.
+2. Apply applicable project and directory guidance, then choose the task mode and effort level.
+3. Use native discovery to load only the relevant skills and references.
+4. Use proportional planning, development, and debugging workflows. Prefer existing project tools and the smallest correct change.
+5. Protect critical context, execute the task, run relevant checks, fix discovered defects, and report actual outcomes.
+6. Write project knowledge only when the active project has opted in. Keep runtime outputs in the requested language or, by default, the user's working language.
+
+Keep the template small so it shares the instruction budget with project guidance. Move specialized language, regional content profiles, platform rules, and tool instructions into on-demand skills. Apply a specific content profile only when requested or selected by the active project's preferences. Use uniquely named AI-OS skills with clear triggers and narrow descriptions.
+
+---
+
+## 17. PER-USER GLOBAL INSTALLATION AND OPTIONAL PROJECT OVERRIDES
+
+### Native Codex placement
+
+- Resolve the Codex home from the detected client, normally from CODEX_HOME or the default user Codex folder. The global guidance candidates are AGENTS.override.md and AGENTS.md under that home. The documented loader selects the first non-empty file, checking the override first. Detect and show which file is active before proposing an edit.
+- Resolve the user skill root separately. The documented per-user location is the OS user's .agents/skills directory. Validate it for the detected client. A custom CODEX_HOME does not by itself prove skill discovery moved with it. Respect managed or client-specific locations when applicable.
+- Use user-owned locations. Skip machine-wide installation and administrator privileges. Windows and PowerShell are the first verification target. Add macOS and Linux support where practical and label untested environments.
+- Register only the managed AI-OS skill folders. Verify discoverable SKILL.md files and their metadata. Detect name collisions with existing skills. Same-name skills can coexist in the selector, so use unambiguous names or explicit supported selection.
+- Leave native config.toml untouched unless a verified requirement calls for a minimal, authorized edit. Preserve permissions, sandbox settings, authentication, plugins, MCP settings, and unrelated defaults.
+
+### Install, upgrade, and uninstall
+
+- Provide a read-only dry run showing the resolved scope, active guidance file, skills, managed state, conflicts, and planned changes. Report blocked activation when an active override would hide the planned guidance.
+- After explicit authorization to apply changes, preserve user instructions and add one clearly marked AI-OS block to the selected active guidance file. For an existing active override, obtain approval for the targeted merge. Preserve encoding and line endings where practical. Stop on malformed markers or unresolved path and ownership conflicts.
+- Back up affected existing files before modification. Record managed destinations, ownership, and content fingerprints. Use atomic replacements where supported and make partial failure recoverable or retryable. Never silently overwrite user-edited managed content.
+- Make repeated install and upgrade idempotent, with no duplicate guidance or skills. Keep upgrade local and explicit. Never implicitly fetch or install optional software during startup.
+- Uninstall only AI-OS-owned files and the exact managed guidance block. Preserve unrelated or later user edits and report conflicts. Keep backups available. Validate resolved paths and handle symlinks or reparse points safely before writing or removing files.
+- Test lifecycle operations against temporary paths before any live run. A dry run against the real destination must precede an authorized live apply. Provide a doctor command that reports resolved scope, active guidance, discoverable skills, conflicts, and evidence limits.
+
+### Project usage
+
+- Work after global installation in a new Codex session from an existing repository, a fresh repository, or a plain folder. Require no setup, new files, or AI-OS installation in individual projects.
+- Honor the native instruction order, with applicable repository and deeper directory guidance specializing global defaults. Within AI-OS preferences, an explicit task preference or a valid project setting can override a global default where consistent with governing instructions and permissions.
+- Allow projects to opt in to a minimal override using their existing AGENTS.md or a documented AI-OS project preference file that the workflow actually reads. Support overrides for workflows, technology, standards, test commands, content profiles, and formats. Use only files found within the active project and permitted by the client.
+- Provide safe project initialization only as an explicit action for users who want optional preferences or project knowledge. A project init must never replace existing instructions. Opening a project or using a workflow must not create project metadata.
+
+---
+
+## 18. COMMAND INTERFACE
+
+Prefer native skill invocation and natural-language requests. Verify the actual syntax and availability on the detected Codex surface. Use discoverable, collision-resistant names such as ai-os-vibe, ai-os-dev, ai-os-work, and ai-os-content if the final packaging supports those entry points.
+
+Users must be able to request AUTO, VIBE_CODE, DEVELOP, WORK, or CONTENT, and select FAST, STANDARD, or DEEP. Support requests for planning, debugging, review, testing, optimization, compression, skill selection, project knowledge, and setup diagnostics through verified entry points.
+
+Examples to verify and adapt to the implementation:
+
+    Use AI-OS in AUTO mode to classify and complete this task.
+    $ai-os-vibe Build a lightweight desktop utility.
+    Use the available systematic debugging skill to investigate this API timeout.
+    Use the Japanese YouTube profile for this content package.
+
+Document the doctor command separately for the detected shell. Mention native slash commands only when supported and verified. A Markdown instruction or skill file does not register a slash command by itself.
+
+---
+
+## 19. CONFIGURATION SYSTEM
+
+Implement a minimal configuration system.
+
+Suggested defaults:
+
+    version: 1
+
+    mode: auto
+
+    effort: standard
+
+    engines:
+      superpowers:
+        enabled: true
+        activation: adaptive
+
+      agent_skills:
+        enabled: true
+        loading: on_demand
+
+      ponytail:
+        enabled: true
+
+      caveman:
+        enabled: true
+        profile: compact
+
+      llmlingua:
+        enabled: false
+        activation: selective
+        fallback: retrieval
+
+    quality:
+      verification: required
+      fix_and_retest: true
+      security_review: risk_based
+
+    context:
+      protect_critical_content: true
+      progressive_disclosure: true
+      deduplicate_context: true
+      compression_threshold_tokens: 8000
+      target_compression_ratio: 0.5
+
+    memory:
+      enabled: false
+      scope: project
+      store_secrets: false
+
+    security:
+      local_first: true
+      allow_external_data_transfer: false
+      destructive_operations: approval_required
+
+These are proposed AI-OS configuration values, not official upstream configurations.
+
+Validate configuration inputs.
+
+Clearly define which fields are actually consumed by executable logic and which fields guide agent behavior.
+
+Do not create configuration options that have no effect.
+
+Use built-in defaults, optional per-user AI-OS preferences, and optional active-project overrides, in that order. Honor explicit task preferences within applicable instruction and permission boundaries. Keep AI-OS settings separate from native Codex settings. Avoid asking users to create a configuration file just to use the global install.
+
+LLMLingua must remain disabled by default until its optional dependencies and compatibility checks pass.
+
+---
+
+## 20. CONTEXT ENGINEERING
+
+Optimize context management through:
+
+- On-demand skill loading.
+- Targeted file reading.
+- Relevant file selection.
+- Context deduplication.
+- Structured project summaries.
+- Selective compression.
+- Progressive disclosure.
+- Task-specific reference loading.
+
+Implement context categories:
+
+- PROTECTED.
+- ACTIVE.
+- REFERENCE.
+- ARCHIVED.
+- REDUNDANT.
+
+Do not automatically send full repositories or large documents into model context.
+
+Load the minimum context necessary for accurate completion.
+
+Preserve access to original source material.
+
+If compressed context creates uncertainty, retrieve the original relevant section.
+
+Do not prioritize token reduction over correctness.
+
+---
+
+## 21. PROJECT KNOWLEDGE AND MEMORY
+
+Provide optional, project-scoped knowledge. The global installation must never create a shared task memory or pool project information. Enable project writes only after a user request or through an existing project opt-in. A plain folder without opt-in can use the full workflow for the active task.
+
+Use the project's established knowledge files where appropriate. If a new project opts in, start with the smallest useful file, such as .ai-os/project-context.md. Add more files only when justified.
+
+Record concise, deduplicated, verified project objectives, technology choices, decisions, commands, testing instructions, preferences, or known issues. Exclude secrets, personal or confidential data without a legitimate need and authorization, unverified assumptions presented as facts, and complete conversation history.
+
+Resolve reads and writes within the active project boundary. Never read a sibling project's knowledge to answer an unrelated task. Promote a preference to global scope only after an explicit user request and any required authorization.
+
+---
+
+## 22. SECURITY REQUIREMENTS
+
+Treat all third-party repositories, skills, scripts, and instructions as untrusted until inspected.
+
+Before installing or executing external code:
+
+- Verify its source.
+- Inspect relevant scripts.
+- Review permissions.
+- Review dependency requirements.
+- Identify external network requests.
+- Identify possible sensitive data access.
+- Verify licensing.
+- Identify destructive operations.
+
+Protect:
+
+- Environment variables.
+- API credentials.
+- Authentication tokens.
+- SSH keys.
+- Git credentials.
+- Personal files.
+- Customer data.
+- Business documents.
+
+Requirements:
+
+- Never hardcode secrets.
+- Never print secrets in logs.
+- Never commit secrets.
+- Do not weaken existing security configuration.
+- Avoid arbitrary remote-code execution.
+- Do not use unreviewed curl-to-shell installation commands.
+- Do not disable sandboxing or permissions to bypass failures.
+- Do not grant unnecessary filesystem or network access.
+- Require authorization for destructive or high-risk operations.
+
+Document the system's trust boundaries.
+
+---
+
+## 23. QUALITY GATE
+
+Every workflow must include proportional quality verification.
+
+### Coding Quality Gate
+
+Verify:
+
+- Functional requirements.
+- Acceptance criteria.
+- Syntax.
+- Build.
+- Unit tests.
+- Integration tests where available.
+- Linting.
+- Type checking where applicable.
+- Error handling.
+- Security.
+- Regression risks.
+- Dependency necessity.
+
+### Work Quality Gate
+
+Verify:
+
+- Accuracy.
+- Source reliability.
+- Data consistency.
+- Calculation accuracy.
+- Formatting.
+- Completeness.
+- Confidentiality.
+
+### Content Quality Gate
+
+Verify:
+
+- Language quality.
+- Narrative consistency.
+- Source fidelity.
+- Target audience suitability.
+- Title and content alignment.
+- Required formatting.
+- Platform constraints.
+
+### Final Verification
+
+For each check, report one of:
+
+- PASS.
+- FAIL.
+- NOT RUN.
+- BLOCKED.
+- NOT APPLICABLE.
+
+Never convert NOT RUN or BLOCKED into PASS.
+
+If a check fails:
+
+1. Identify the root cause.
+2. Fix the underlying problem.
+3. Re-run the failed check.
+4. Run related regression checks.
+5. Report the actual result.
+
+Stop repeated repair attempts when further progress requires missing information, unavailable dependencies, or authorization.
+
+Do not hide unresolved errors.
+
+---
+
+## 24. TESTING REQUIREMENTS
+
+Create meaningful automated tests.
+
+At minimum, test:
+
+### Routing
+
+- Vibe Coding request routes correctly.
+- Development request routes correctly.
+- Work request routes correctly.
+- Content request routes correctly.
+- Explicit mode overrides are respected.
+- Mixed tasks are handled appropriately.
+- Unknown requests use a safe fallback.
+
+### Skill Management
+
+- Skill metadata validation.
+- Duplicate skill detection.
+- Required files exist.
+- Invalid skill definitions are detected.
+- Skill paths resolve correctly.
+- Only relevant skills are selected.
+
+### Configuration
+
+- Valid configuration loads.
+- Invalid configuration fails clearly.
+- Defaults work.
+- Project overrides work.
+- Missing optional configuration is handled.
+
+### Context Management
+
+- Protected content remains unchanged.
+- Redundant content is identified.
+- Optional compression can be disabled.
+- Compression failures return original content.
+- Missing models do not crash the system.
+- Compression metrics are accurate or labeled estimates.
+
+### Installation
+
+- Use disposable Codex home and skill destinations. Confirm neither points into the live user installation. A custom Codex home alone is insufficient if the client continues to scan the real user skill root.
+- Dry-run is read-only. Repeat install and upgrade do not duplicate files or managed blocks. Existing guidance, unrelated skills, and user edits survive installation, upgrade, and uninstall.
+- Active overrides, skill collisions, backup and recovery, invalid paths, and symlink or reparse-point handling are exercised.
+- Smoke-test native discovery in fresh sessions from two independent repositories and a plain non-Git folder. Include a nested project instruction test and at least one explicit skill invocation. Confirm that project files remain untouched and staged resources work without the source workspace. Label filesystem tests, agent behavior evaluations, and live client tests separately.
+
+### Content
+
+- Japanese title-length validation.
+- Hashtag-count validation.
+- TSV output formatting.
+- Verbatim source preservation.
+- Translation output structure.
+
+### Security
+
+- Secrets are not included in logs.
+- Path traversal is rejected.
+- Unauthorized filesystem modifications are prevented.
+- Unsafe configuration values are rejected.
+
+Use the simplest appropriate test framework.
+
+Do not introduce a heavyweight testing stack unnecessarily.
+
+---
+
+## 25. BENCHMARKING
+
+Implement a small benchmark suite using representative tasks.
+
+Compare:
+
+- Baseline workflow.
+- Workflow with on-demand skills.
+- Workflow with concise communication.
+- Workflow with selective context optimization.
+- Combined workflow.
+
+Measure where technically possible:
+
+- Input tokens.
+- Output tokens.
+- Total tokens.
+- Execution latency.
+- Context size.
+- Skill loading overhead.
+- Compression overhead.
+- Task completion quality.
+- Error rate.
+- Requirement preservation.
+
+Use actual measurements.
+
+Where actual model token usage is inaccessible, clearly label estimated measurements.
+
+Do not claim arbitrary percentage improvements.
+
+Store benchmark methodology and results in:
+
+docs/BENCHMARK.md
+
+Treat quality preservation as more important than achieving a specific compression ratio.
+
+---
+
+## 26. PERFORMANCE REQUIREMENTS
+
+Prioritize:
+
+- Fast startup.
+- Minimal dependency footprint.
+- Lazy loading.
+- Efficient filesystem access.
+- Minimal context overhead.
+- Low unnecessary computation.
+
+Avoid:
+
+- Background services without need.
+- Large model loading for trivial tasks.
+- Loading LLMLingua before it is required.
+- Loading all skills at startup.
+- Multiple duplicated configuration systems.
+- Excessive logging.
+- Excessive file generation.
+
+Use optional dependency groups for heavyweight capabilities.
+
+The core workflow must remain usable even when optional context-compression dependencies are unavailable.
+
+---
+
+## 27. IMPLEMENTATION STRATEGY
+
+Execute in phases.
+
+### Phase A — Foundation
+
+Implement:
+
+- Workspace and global discovery.
+- The global AGENTS.md template and a minimal install into temporary destinations.
+- Task routing.
+- Configuration.
+- Four core workflows.
+- Basic quality gates.
+
+### Phase B — Skills
+
+Implement:
+
+- Skill discovery.
+- Skill validation.
+- Essential skill library.
+- Progressive disclosure.
+- Upstream Superpowers integration where verified.
+
+### Phase C — Efficiency
+
+Implement:
+
+- Simplicity policy or verified Ponytail integration.
+- Communication policy or verified Caveman integration.
+- Context deduplication.
+- Lazy loading.
+
+### Phase D — Context Compression
+
+Implement:
+
+- Optional LLMLingua integration.
+- Protected-context validation.
+- Token measurement.
+- Compression fallback.
+- Benchmarks.
+
+### Phase E — Installation
+
+Implement:
+
+- Per-user global installation and optional project overrides.
+- Dry run, backup, recoverable upgrade, doctor, validation, and safe uninstall.
+- Cross-project and plain-folder verification through the installed Codex surface.
+
+### Phase F — Final Verification
+
+Perform:
+
+- Syntax checks.
+- Configuration validation.
+- Automated tests.
+- Integration tests.
+- Installation tests.
+- Security review.
+- Documentation review.
+- Final regression tests.
+
+Complete the smallest functional version first.
+
+Expand only when the foundation passes verification.
+
+Do not leave critical components as pseudocode or TODO placeholders.
+
+Optional blocked integrations must be explicitly marked.
+
+---
+
+## 28. EXECUTION RULES
+
+Start by implementing the source package and testing it in isolated destinations within the workspace or otherwise authorized temporary locations. Continue from discovery through implementation and verification.
+
+A request to build the global package authorizes staging and isolated verification. Apply it to the live user profile only when the user explicitly authorizes that operation and the environment permits it. If live application is not requested or a write is blocked, finish the isolated verification and give the user the reviewed apply command and the exact destination. Never circumvent permission checks or silently substitute an unrelated destination.
+
+Ask for approval when required for live profile changes, destructive operations, confidential external data transfer, credentials, paid services, ambiguous third-party installations, or deployment. Work autonomously on reversible, in-scope actions. Document assumptions, use compact progress updates, and report observed results.
+
+---
+
+## 29. DOCUMENTATION REQUIREMENTS
+
+Create a complete README containing:
+
+- Project overview.
+- Architecture.
+- Main features.
+- Supported environments.
+- Prerequisites.
+- Installation instructions.
+- Per-user global installation, native discovery paths, dry run, and verified activation.
+- Project use with no setup, optional project overrides, and precedence.
+- Configuration and support status by Codex surface and OS.
+- Skill usage.
+- Workflow usage.
+- Command examples.
+- Optional LLMLingua setup.
+- Verification commands.
+- Troubleshooting.
+- Upgrade procedure.
+- Uninstall procedure.
+- Security considerations.
+- Known limitations.
+
+Provide documentation in English.
+
+Also create a concise Vietnamese quick-start guide:
+
+docs/QUICKSTART-VI.md
+
+The Vietnamese guide must explain how to use AI-OS with Codex for:
+
+- Vibe Coding.
+- Development.
+- Work.
+- Content Production.
+- Automatic skill selection.
+- Context optimization.
+- Debugging.
+- Testing.
+- Optional project initialization and the zero-setup path.
+- Checking global availability from a fresh workspace, upgrading, and uninstalling.
+
+Include copyable commands verified against the implemented system.
+
+---
+
+## 30. DEFINITION OF DONE
+
+The global package is ready when:
+
+- The global instruction template is concise, valid, and discoverable through a supported Codex location in an isolated test profile.
+- An AI-OS install is usable from two independent test roots and a plain folder without project initialization. A nested fixture demonstrates that specific project guidance takes precedence. Document runtime limitations separately from filesystem checks.
+- Four core workflows, AUTO routing, three effort levels, relevant skill discovery, and proportional quality checks work through their intended entry points.
+- Superpowers, Agent Skills, Ponytail, Caveman, and LLMLingua have evidence-backed integration or fallback statuses. LLMLingua remains opt-in. The retrieval fallback and protected-context behavior are tested.
+- Installation, dry run, repeat install, upgrade, doctor, and uninstall are tested, including existing guidance, collisions, and preservation of unrelated user edits.
+- Configuration is validated, optional project behavior is exercised, and tests show that project data is scoped to the active project. No routine workflow creates project metadata or writes to a live profile.
+- Documentation includes actual verified commands, workflow examples, security boundaries, and limitations. Critical failures are fixed or explicitly reported as blockers.
+
+Report package readiness separately from live activation. Mark live activation applied and verified only after an authorized apply and a fresh-session check against the real user profile.
+
+---
+
+## 31. FINAL DELIVERY FORMAT
+
+After completing implementation, provide the final report in Vietnamese.
+
+Use the following structure:
+
+### 1. Implementation Summary
+
+Briefly describe what was built.
+
+### 2. Architecture
+
+Describe the final architecture, the per-user installation layout, and how project instructions specialize the global guidance.
+
+### 3. Integration Status
+
+Provide a table for:
+
+- Superpowers.
+- Agent Skills.
+- Ponytail.
+- Caveman.
+- LLMLingua.
+
+For each, report:
+
+- Integration method.
+- Installed version, if applicable.
+- Functional status.
+- Verification evidence.
+- Limitations.
+
+### 4. Project Structure
+
+Show the actual final directory structure.
+
+### 5. Test Results
+
+Report:
+
+- Tests executed.
+- Passed.
+- Failed.
+- Not run.
+- Blocked.
+- Build status.
+- Security verification status.
+
+### 6. Installation
+
+Provide actual dry-run, apply, upgrade, doctor, and uninstall commands for the detected operating system. Show resolved destinations and distinguish the isolated test profile from the live user profile.
+
+### 7. Usage
+
+Provide working examples for:
+
+- AUTO mode.
+- Vibe Coding.
+- Development.
+- Work.
+- Content Production.
+- Debugging.
+- Skill invocation.
+- Context compression.
+- Doctor command.
+
+### 8. Performance
+
+Report actual measured or clearly labeled estimated metrics.
+
+### 9. Remaining Limitations
+
+Disclose all unresolved issues, unavailable integrations, assumptions, and compatibility limitations.
+
+### 10. Final Status
+
+Report package status and live activation status separately. For live activation use VERIFIED, APPLIED BUT UNVERIFIED, NOT APPLIED, or BLOCKED. For package status use one of:
+
+- READY.
+- READY WITH LIMITATIONS.
+- BLOCKED.
+
+Do not use READY if critical acceptance criteria have not been satisfied.
+
+---
+
+## 32. START NOW
+
+Inspect the current workspace, the installed Codex client, and applicable upstream documentation. Identify the global guidance target and user skill root, then build the AI-OS source package in the workspace. Implement and verify a minimal global install in an isolated environment before expanding the workflows and optional integrations.
+
+Test global discovery across independent roots, project precedence, and the installer lifecycle. Fix defects and retest. Finish with verified install and usage commands, the evidence for global scope, and a separate status for the live user profile. Apply to the live profile only when explicitly authorized.

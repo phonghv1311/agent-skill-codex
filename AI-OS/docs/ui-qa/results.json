@@ -1,0 +1,61 @@
+{
+  "functional": "PASS",
+  "keyboard_path": "PASS",
+  "accessibility": {
+    "language": "vi",
+    "labels": true,
+    "live_status": true,
+    "error_association": true,
+    "reduced_motion": true,
+    "colors": [
+      {
+        "name": "body text",
+        "ratio": 13.58
+      },
+      {
+        "name": "secondary text",
+        "ratio": 5.4
+      },
+      {
+        "name": "button text",
+        "ratio": 7.39
+      },
+      {
+        "name": "error text",
+        "ratio": 7.33
+      }
+    ]
+  },
+  "responsive": [
+    {
+      "width": 390,
+      "height": 960,
+      "screenshot": "390.png",
+      "layout": "PASS"
+    },
+    {
+      "width": 768,
+      "height": 960,
+      "screenshot": "768.png",
+      "layout": "PASS"
+    },
+    {
+      "width": 1440,
+      "height": 960,
+      "screenshot": "1440.png",
+      "layout": "PASS"
+    },
+    {
+      "width": 1920,
+      "height": 960,
+      "screenshot": "1920.png",
+      "layout": "PASS"
+    }
+  ],
+  "runtime_errors": [],
+  "external_requests": [],
+  "screenshot_review": "NOT RUN",
+  "axe_core": "NOT RUN",
+  "lighthouse": "NOT RUN",
+  "screen_reader": "NOT RUN"
+}
